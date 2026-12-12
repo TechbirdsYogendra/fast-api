@@ -21,6 +21,7 @@ class BookCreate(BaseModel):
     title: str = Field(min_length=5, max_length=100)
     description: str = Field(min_length=10, max_length=20000)
     rating: float = Field(ge=0, le=5)
+    coverURL: str | None = Field(default=None, max_length=500)
     author: Author
 
     model_config = ConfigDict(
@@ -29,6 +30,7 @@ class BookCreate(BaseModel):
                 "title": "Bhagavad-gita As It Is",
                 "description": "Srila Prabhupada's translation and commentary on the Bhagavad-gita.",
                 "rating": 5.0,
+                "coverURL": "https://example.com/covers/bhagavad-gita.jpg",
                 "author": {
                     "fName": "Srila",
                     "lName": "Prabhupada",

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 
-from app.core.deps import DbSession
+from app.core.deps import CurrentUser, DbSession
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models import User
 from app.schemas.auth import LoginRequest, SignupRequest
@@ -50,4 +50,14 @@ def login(request: LoginRequest, db: DbSession):
     return {
         "access_token": create_access_token(user.id),
         "token_type": "bearer",
+    }
+
+
+@router.get("/users/me")
+def get_user_details(current_user: CurrentUser):
+    return {
+        "id": current_user.id,
+        "email": current_user.email,
+        "firstName": current_user.first_name,
+        "lastName": current_user.last_name,
     }

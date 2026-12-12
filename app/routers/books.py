@@ -34,6 +34,7 @@ def create_book(create_book: BookCreate, db: DbSession, current_user: CurrentUse
         title=create_book.title,
         description=create_book.description,
         rating=create_book.rating,
+        cover_url=create_book.coverURL,
         author_id=author.id,
         user_id=current_user.id,
     )
@@ -66,6 +67,7 @@ def update_book(
     book.title = update_book.title
     book.description = update_book.description
     book.rating = update_book.rating
+    book.cover_url = update_book.coverURL
     db.commit()
     db.refresh(book)
     return api_response(status.HTTP_200_OK, True, "Book updated", book.to_dict())

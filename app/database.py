@@ -32,3 +32,5 @@ def ensure_owner_columns():
             columns = {column["name"] for column in inspector.get_columns(table_name)}
             if "user_id" not in columns:
                 connection.execute(text(f"ALTER TABLE {table_name} ADD COLUMN user_id INTEGER"))
+            if table_name == "books" and "cover_url" not in columns:
+                connection.execute(text("ALTER TABLE books ADD COLUMN cover_url VARCHAR(500)"))

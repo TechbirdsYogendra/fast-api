@@ -23,6 +23,7 @@ class BookRecord(Base):
     rating = Column(Float, nullable=False)
     author_id = Column(Integer, ForeignKey("authors.id"), nullable=False)
     user_id = Column(Integer, ForeignKey("users.id"), index=True)
+    cover_url = Column(String(500), nullable=True)
     author = relationship("AuthorRecord", back_populates="books")
     owner = relationship("User")
 
@@ -32,6 +33,7 @@ class BookRecord(Base):
             "title": self.title,
             "description": self.description,
             "rating": self.rating,
+            "coverURL": self.cover_url,
             "author": {
                 "fName": self.author.f_name,
                 "lName": self.author.l_name,
