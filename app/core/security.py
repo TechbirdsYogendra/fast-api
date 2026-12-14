@@ -1,3 +1,5 @@
+import hashlib
+import uuid
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -21,7 +23,28 @@ def create_access_token(user_id: int) -> str:
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
     return jwt.encode(
-        {"sub": str(user_id), "exp": expires_at},
+        {"sub": str(user_id), "type": "access", "exp": expires_at},
         settings.AUTH_SECRET_KEY,
         algorithm=settings.ALGORITHM,
     )
+
+
+def create_refresh_token(user_id: int) -> tuple[str, datetime]:
+    expires_at = datetime.now(timezone.utc) + timedelta(
+        days=settings.REFRESH_TOKEN_EXPIRE_DAYS
+    )
+    token = jwt.encode(
+        {
+            "sub": str(user_id),
+            "type": "refresh",
+            "jti": uuid.uuid4().hex,
+            "exp": expires_at,
+        },
+        settings.AUTH_SECRET_KEY,
+        algorithm=settings.ALGORITHM,
+    )
+    return token, expires_at
+
+
+def hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
